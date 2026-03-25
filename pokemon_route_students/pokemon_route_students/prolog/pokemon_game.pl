@@ -19,7 +19,7 @@ findNeighbourPokemon([[PosCol, PosLine] | Tail], List, Rooms) :-
     pokemon(Id, Name, Types),
     NewNeighbour = [Id, Name, Level, PosCol, PosLine, Types],
     findNeighbourPokemon(Tail, [NewNeighbour | List], Rooms).
-    
+
 findNeighbourPokemon([_|Tail], List, Rooms) :-
     findNeighbourPokemon(Tail, List, Rooms).
 
@@ -28,11 +28,22 @@ getPokemonAtPosition(Col, Line, Id, Level) :-
     searchLine(Line, M, FinalLine),
     searchCol(Col, FinalLine, (Id, Level)).
 
-searchLine(0, [H|_], H). 
+searchLine([], _, _, []).
 searchLine(N, [_|T], Line) :-
     N > 0,
     N1 is N - 1,
     searchLine(N1, T, Line).
+
+percorrer_linha([], _, _, []).
+
+percorrer_linha([(0, _)|Outros], X, Y, Tail):-
+    Y1 is Y + 1,
+    percorrer_linha(Outros, X, Y1, Tail).
+
+percorrer_linha([(Id, Nivel)|Outros], X, Y, [[Id, Nome, Nivel, X, Y, Tipos] | Tail]) :-
+    pokemon(Id, Nome, Tipos),
+    Y1 is Y + 1,
+    percorrer_linha(Outros, X, Y1, Tail).
 
 searchCol(0, [H|_], H).
 searchCol(N, [_|T], Col) :-

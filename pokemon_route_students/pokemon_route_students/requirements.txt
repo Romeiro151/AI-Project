@@ -1,3 +1,5 @@
 scipy
 scikit-fuzzy
+networkx
+Pillow
 pyswip
