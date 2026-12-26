@@ -6,8 +6,8 @@ player_starts(0,0).
 
 % TO DO
 next_rooms(Col, Line,Rooms) :-
-    RightCol is Col + 1, LeftCol is Line - 1,
-    UnderLine is Col + 1, AboveLine is Line + 1,
+    RightCol is Col + 1, LeftCol is Col - 1,
+    UnderLine is Line + 1, AboveLine is Line - 1,
     Directions = [[RightCol, Line], [LeftCol, Line], [Col, UnderLine], [Col, AboveLine]],
     findNeighbourPokemon(Directions, [], Rooms).
 
@@ -25,10 +25,10 @@ findNeighbourPokemon([_|Tail], List, Rooms) :-
 
 getPokemonAtPosition(Col, Line, Id, Level) :-
     route(M),
-    searchLine(Line, M, FinalLine),
-    searchCol(Col, FinalLine, (Id, Level)).
+    searchLine(Col, M, FinalLine),
+    searchCol(Line, FinalLine, (Id, Level)).
 
-searchLine([], _, _, []).
+searchLine(0, [H|_], H).
 searchLine(N, [_|T], Line) :-
     N > 0,
     N1 is N - 1,
